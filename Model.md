@@ -1,0 +1,7 @@
+Here's the description of the existing model:
+
+1. **Data loading.** This part of the code includes methods regarding dataset loading. It features a class `ImageDataset`, that extracts images from the dataset (there are also videos and gifs), resizes them (`224x224`) in order to save speed and memory and saves the resized image into a dictionary using the `cid` field. It includes two modes for splitting the data - random and equal NSWF/SWF split.
+2. **Splitting the dataset.** Using the methods from the `ImageDataset` class, the dataset is split into training (70%), validation (20%) and testing (10%) sets.
+3. **Setting up the model.** We are using an existing neural network model called `resnet50`, which is included in the `pyTorch` library. `resnet50` is a convolutional neural network that is 50 layers deep and already pre-trained (has already learned to extract powerful and informative features from natural images). There's a lot of stuff going on here, that I don't understand yet very well - loads of parameters, activation functions, optimizers etc.
+4. **Training the model.** The problem with the model is that since our events are very rare, the simplest model actually just labels everything as SFW and get very good accuracy (because only 3% are NSFW, the accuracy is always 97%). The second option we've tried so far is bootstrapping. Bootstrap sampling method is a resampling method that uses random sampling with replacement. This seems to work a little better, as the accuracy is not constant anymore.
+5. **Evaluation.** I will try to add later.
